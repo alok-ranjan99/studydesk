@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { TrackCard } from "@/components/track-card";
+import { CircleCheck, Flame, BookOpen } from "lucide-react";
 import type { Track } from "@/lib/types";
 
 export default async function Dashboard() {
@@ -36,36 +37,46 @@ export default async function Dashboard() {
 
   const totalDone = (progress ?? []).filter((p) => p.status === "done").length;
 
+  const stats = [
+    { label: "Topics completed", value: totalDone, icon: CircleCheck, tile: "from-emerald-400 to-teal-600", glow: "shadow-emerald-500/30" },
+    { label: "In progress", value: studying.length, icon: BookOpen, tile: "from-violet-500 to-fuchsia-600", glow: "shadow-fuchsia-500/30" },
+    { label: "Study streak", value: `${streak} ${streak === 1 ? "day" : "days"}`, icon: Flame, tile: "from-orange-400 to-rose-500", glow: "shadow-orange-500/30" },
+  ];
+
   return (
     <div className="mx-auto max-w-5xl">
       <header className="mb-8">
-        <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          Welcome back<span className="gradient-text">.</span>
+        </h1>
         <p className="mt-1 text-sm text-muted">Your learning at a glance.</p>
       </header>
 
-      <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-        <div className="card p-5">
-          <p className="text-sm text-muted">Topics completed</p>
-          <p className="mt-1 text-3xl font-semibold">{totalDone}</p>
-        </div>
-        <div className="card p-5">
-          <p className="text-sm text-muted">In progress</p>
-          <p className="mt-1 text-3xl font-semibold">{studying.length}</p>
-        </div>
-        <div className="card p-5 max-sm:col-span-2">
-          <p className="text-sm text-muted">Study streak</p>
-          <p className="mt-1 text-3xl font-semibold">{streak} {streak === 1 ? "day" : "days"}</p>
-        </div>
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {stats.map(({ label, value, icon: Icon, tile, glow }) => (
+          <div key={label} className="card card-hover flex items-center gap-4 p-5">
+            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg ${tile} ${glow}`}>
+              <Icon size={22} />
+            </div>
+            <div>
+              <p className="text-2xl font-semibold tracking-tight">{value}</p>
+              <p className="text-xs text-muted">{label}</p>
+            </div>
+          </div>
+        ))}
       </div>
 
       {studying.length > 0 && (
         <section className="mb-8">
-          <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Currently studying</h2>
+          <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted">Currently studying</h2>
           <div className="card divide-y divide-card-border">
             {studying.map((t) => (
-              <div key={t.id} className="flex items-center justify-between px-5 py-3 text-sm">
-                <span>{t.title}</span>
-                <span className="text-xs text-muted">{(t.modules as unknown as { title: string }).title}</span>
+              <div key={t.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
+                <span className="flex items-center gap-2.5">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500" />
+                  {t.title}
+                </span>
+                <span className="shrink-0 text-xs text-muted">{(t.modules as unknown as { title: string }).title}</span>
               </div>
             ))}
           </div>
@@ -73,7 +84,7 @@ export default async function Dashboard() {
       )}
 
       <section>
-        <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Tracks</h2>
+        <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted">Your tracks</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           {(tracks ?? []).map((track: Track) => {
             const list = topicsByTrack.get(track.id) ?? [];

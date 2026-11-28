@@ -27,20 +27,25 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
   return (
     <div className="mx-auto max-w-4xl">
       <header className="mb-6">
-        {track.image_url && (
-          <div className="card mb-5 h-40 overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={track.image_url} alt="" className="h-40 w-full object-cover" />
+        <div className="card relative mb-5 h-36 overflow-hidden sm:h-44">
+          <div className="absolute inset-0 bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-500" />
+          {track.image_url && (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={track.image_url} alt="" className="absolute inset-0 h-full w-full object-cover opacity-75 mix-blend-luminosity" />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
+          <div className="absolute bottom-4 left-5 right-5">
+            <h1 className="text-xl font-semibold tracking-tight text-white drop-shadow sm:text-2xl">{track.title}</h1>
+            {track.subtitle && <p className="mt-0.5 text-sm text-white/80">{track.subtitle}</p>}
           </div>
-        )}
-        <h1 className="text-2xl font-semibold tracking-tight">{track.title}</h1>
-        {track.subtitle && <p className="mt-1 text-sm text-muted">{track.subtitle}</p>}
-        <div className="mt-4 flex items-center gap-3">
-          <div className="h-2 flex-1 overflow-hidden rounded-full bg-accent-soft">
-            <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${pct}%` }} />
-          </div>
-          <span className="text-sm font-medium text-accent">{pct}%</span>
         </div>
+        <div className="flex items-center gap-3">
+          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-accent-soft">
+            <div className="gradient-bar h-full rounded-full transition-all" style={{ width: `${Math.max(pct, 1)}%` }} />
+          </div>
+          <span className="text-sm font-semibold text-accent">{pct}%</span>
+        </div>
+        <p className="mt-1.5 text-xs text-muted">{doneCount}/{total.length} topics completed</p>
       </header>
 
       <div className="space-y-6">

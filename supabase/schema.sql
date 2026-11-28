@@ -48,3 +48,10 @@ create policy "progress visible to owner" on topic_progress for select to authen
 create policy "progress insert by owner" on topic_progress for insert to authenticated with check (user_id = auth.uid());
 create policy "progress update by owner" on topic_progress for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "progress delete by owner" on topic_progress for delete to authenticated using (user_id = auth.uid());
+
+-- Table privileges for the API roles (required alongside the RLS policies).
+grant usage on schema public to authenticated;
+grant select on public.tracks to authenticated;
+grant select on public.modules to authenticated;
+grant select on public.topics to authenticated;
+grant select, insert, update, delete on public.topic_progress to authenticated;

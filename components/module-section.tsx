@@ -161,7 +161,7 @@ function TopicRow({ topic, userId }: { topic: TopicWithProgress; userId: string 
           {dirty && (
             <button
               onClick={() => save()} disabled={saving}
-              className="rounded-lg bg-accent px-4 py-1.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
+              className="gradient-brand rounded-lg px-4 py-1.5 text-sm font-medium text-white shadow-md shadow-fuchsia-500/25 hover:opacity-90 disabled:opacity-50"
             >
               {saving ? "Saving..." : "Save"}
             </button>
