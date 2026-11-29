@@ -27,18 +27,19 @@ export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const isLogin = path.startsWith("/login");
   const isLanding = path === "/";
+  const isAuthRoute = path.startsWith("/auth/") || path.startsWith("/reset-password");
 
   if (user && isLanding) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     return NextResponse.redirect(url);
   }
-  if (!user && !isLogin && !isLanding) {
+  if (!user && !isLogin && !isLanding && !isAuthRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
   }
-  if (user && isLogin) {
+  if (user && isLogin && !request.nextUrl.searchParams.has("error")) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     return NextResponse.redirect(url);
