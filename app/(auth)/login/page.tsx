@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Logo } from "@/components/logo";
 import { friendlyAuthError } from "@/lib/auth-errors";
 
-const googleEnabled = process.env.NEXT_PUBLIC_GOOGLE_AUTH === "1";
+const googleEnabled = process.env.NEXT_PUBLIC_GOOGLE_AUTH !== "0";
 type Mode = "signin" | "signup" | "forgot";
 
 const inputCls =
