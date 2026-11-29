@@ -1,7 +1,7 @@
 "use client";
 import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Logo } from "@/components/logo";
 import { friendlyAuthError } from "@/lib/auth-errors";
@@ -14,7 +14,6 @@ const inputCls =
 
 function LoginForm() {
   const supabase = createClient();
-  const router = useRouter();
   const params = useSearchParams();
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
@@ -25,6 +24,20 @@ function LoginForm() {
   const [ok, setOk] = useState(false);
   const [busy, setBusy] = useState(false);
 
+  // Ask the browser to offer saving the credentials, then do a full page load so the
+  // login form unloads like a normal form submit (this is what triggers Chrome's prompt).
+  async function finishLogin() {
+    try {
+      const w = window as unknown as { PasswordCredential?: new (c: { id: string; password: string; name?: string }) => Credential };
+      if (w.PasswordCredential && navigator.credentials) {
+        await navigator.credentials.store(new w.PasswordCredential({ id: email, password, name: email }));
+      }
+    } catch {
+      // Not supported or blocked: ignore.
+    }
+    window.location.assign("/dashboard");
+  }
+
   function switchMode(m: Mode) { setMode(m); setMessage(null); setOk(false); }
 
   async function submit(e: React.FormEvent) {
@@ -33,7 +46,7 @@ function LoginForm() {
     if (mode === "signin") {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) setMessage(friendlyAuthError(error.message, "signin"));
-      else router.push("/dashboard");
+      else await finishLogin();
     } else if (mode === "signup") {
       if (password.length < 8) {
         setMessage("Password must be at least 8 characters.");
@@ -42,7 +55,7 @@ function LoginForm() {
         if (error) setMessage(friendlyAuthError(error.message, "signup"));
         else if (data.user && data.user.identities && data.user.identities.length === 0)
           setMessage("An account with this email already exists. Sign in instead, or reset your password.");
-        else if (data.session) router.push("/dashboard");
+        else if (data.session) await finishLogin();
         else { setOk(true); setMessage("Account created. Check your inbox to confirm your email, then sign in."); }
       }
     } else {
