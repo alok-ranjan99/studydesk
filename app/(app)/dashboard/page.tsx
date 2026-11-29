@@ -3,6 +3,7 @@ import { TrackCard } from "@/components/track-card";
 import { CircleCheck, Flame, BookOpen } from "lucide-react";
 import type { Track, Ref } from "@/lib/types";
 import { topicRefs } from "@/lib/resources";
+import { TopicLinks } from "@/components/topic-links";
 
 export default async function Dashboard() {
   const supabase = await createClient();
@@ -80,12 +81,11 @@ export default async function Dashboard() {
                   </span>
                   <span className="shrink-0 text-xs text-muted">{(t.modules as unknown as { title: string }).title}</span>
                 </div>
-                <div className="mt-2 flex flex-wrap gap-1.5 pl-4">
-                  {[...topicRefs(t.title, t.refs as Ref[]), ...((progressByTopic.get(t.id)?.refs as Ref[] | undefined) ?? [])].map((r, i) => (
-                    <a key={i} href={r.url} target="_blank" rel="noreferrer"
-                      className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs text-accent hover:underline">{r.label}</a>
-                  ))}
-                </div>
+                <TopicLinks
+                  className="mt-2 pl-4"
+                  resources={topicRefs(t.title, t.refs as Ref[])}
+                  mine={((progressByTopic.get(t.id)?.refs as Ref[] | undefined) ?? [])}
+                />
               </div>
             ))}
           </div>

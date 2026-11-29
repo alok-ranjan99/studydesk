@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Circle, LoaderCircle, CircleCheck, ChevronDown, Plus, Trash2, ExternalLink } from "lucide-react";
 import type { Progress, Ref, Status, Topic } from "@/lib/types";
 import { topicRefs } from "@/lib/resources";
+import { TopicLinks } from "@/components/topic-links";
 
 export type TopicWithProgress = Topic & { progress: Progress | null };
 
@@ -101,7 +102,6 @@ function TopicRow({ topic, userId }: { topic: TopicWithProgress; userId: string 
   const curated = topicRefs(topic.title, topic.refs);
   const curatedUrls = new Set(curated.map((r) => r.url));
   const myRefs = refs.filter((r) => !curatedUrls.has(r.url));
-  const chips = [...curated, ...myRefs];
 
   return (
     <div>
@@ -114,16 +114,7 @@ function TopicRow({ topic, userId }: { topic: TopicWithProgress; userId: string 
           <ChevronDown size={14} className={`shrink-0 text-muted transition ${open ? "rotate-180" : ""}`} />
         </button>
       </div>
-      {!open && chips.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 px-5 pb-3 pl-[3.25rem]">
-          {chips.map((r, i) => (
-            <a key={i} href={r.url} target="_blank" rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs text-accent hover:underline">
-              {r.label} <ExternalLink size={10} />
-            </a>
-          ))}
-        </div>
-      )}
+      <TopicLinks resources={curated} mine={myRefs} className="px-5 pb-3 pl-[3.25rem]" />
 
       {open && (
         <div className="space-y-4 border-t border-card-border bg-background/50 px-5 py-4">
@@ -147,15 +138,8 @@ function TopicRow({ topic, userId }: { topic: TopicWithProgress; userId: string 
           </div>
 
           <div>
-            <p className="mb-1 text-xs text-muted">References</p>
+            <p className="mb-1 text-xs text-muted">My references</p>
             <ul className="space-y-1">
-              {curated.map((r, i) => (
-                <li key={`c${i}`} className="flex items-center gap-2 text-sm">
-                  <a href={r.url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-accent hover:underline">
-                    {r.label} <ExternalLink size={12} />
-                  </a>
-                </li>
-              ))}
               {refs.map((r, i) => (
                 <li key={`m${i}`} className="flex items-center gap-2 text-sm">
                   <a href={r.url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-accent hover:underline">
@@ -166,7 +150,7 @@ function TopicRow({ topic, userId }: { topic: TopicWithProgress; userId: string 
                   </button>
                 </li>
               ))}
-              {curated.length + refs.length === 0 && <li className="text-xs text-muted">No references yet. Add as many as you like below.</li>}
+              {refs.length === 0 && <li className="text-xs text-muted">No personal references yet. Add as many as you like below.</li>}
             </ul>
             <div className="mt-2 flex gap-2">
               <input
