@@ -28,12 +28,12 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
     <div className="mx-auto max-w-4xl">
       <header className="mb-6">
         <div className="card relative mb-5 h-36 overflow-hidden sm:h-44">
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-500" />
+          <div className="absolute inset-0 bg-gradient-to-br from-emerald-300 via-teal-400 to-emerald-600" />
           {track.image_url && (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img src={track.image_url} alt="" className="absolute inset-0 h-full w-full object-cover opacity-75 mix-blend-luminosity" />
+            <img src={track.image_url} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60 mix-blend-multiply" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/70 via-emerald-950/10 to-transparent" />
           <div className="absolute bottom-4 left-5 right-5">
             <h1 className="text-xl font-semibold tracking-tight text-white drop-shadow sm:text-2xl">{track.title}</h1>
             {track.subtitle && <p className="mt-0.5 text-sm text-white/80">{track.subtitle}</p>}

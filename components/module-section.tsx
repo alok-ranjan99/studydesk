@@ -102,7 +102,7 @@ function TopicRow({ topic, userId }: { topic: TopicWithProgress; userId: string 
               <input
                 value={sourceName} onChange={(e) => { setSourceName(e.target.value); setDirty(true); }}
                 placeholder="e.g. Kaggle Learn, YouTube, docs"
-                className="w-full rounded-lg border border-card-border bg-card px-3 py-1.5 text-sm outline-none focus:border-accent"
+                className="w-full rounded-xl border border-card-border bg-card px-3 py-1.5 text-sm outline-none focus:border-accent"
               />
             </div>
             <div>
@@ -110,7 +110,7 @@ function TopicRow({ topic, userId }: { topic: TopicWithProgress; userId: string 
               <input
                 value={sourceUrl} onChange={(e) => { setSourceUrl(e.target.value); setDirty(true); }}
                 placeholder="https://..."
-                className="w-full rounded-lg border border-card-border bg-card px-3 py-1.5 text-sm outline-none focus:border-accent"
+                className="w-full rounded-xl border border-card-border bg-card px-3 py-1.5 text-sm outline-none focus:border-accent"
               />
             </div>
           </div>
@@ -137,13 +137,13 @@ function TopicRow({ topic, userId }: { topic: TopicWithProgress; userId: string 
             <div className="mt-2 flex gap-2">
               <input
                 value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder="Label"
-                className="w-32 rounded-lg border border-card-border bg-card px-2 py-1 text-xs outline-none focus:border-accent"
+                className="w-32 rounded-xl border border-card-border bg-card px-2 py-1 text-xs outline-none focus:border-accent"
               />
               <input
                 value={newUrl} onChange={(e) => setNewUrl(e.target.value)} placeholder="https://..."
-                className="flex-1 rounded-lg border border-card-border bg-card px-2 py-1 text-xs outline-none focus:border-accent"
+                className="flex-1 rounded-xl border border-card-border bg-card px-2 py-1 text-xs outline-none focus:border-accent"
               />
-              <button onClick={addRef} aria-label="Add reference" className="rounded-lg border border-card-border px-2 text-muted hover:text-foreground">
+              <button onClick={addRef} aria-label="Add reference" className="rounded-xl border border-card-border px-2 text-muted hover:text-foreground">
                 <Plus size={14} />
               </button>
             </div>
@@ -154,14 +154,14 @@ function TopicRow({ topic, userId }: { topic: TopicWithProgress; userId: string 
             <textarea
               value={notes} onChange={(e) => { setNotes(e.target.value); setDirty(true); }}
               rows={3} placeholder="Key takeaways, doubts, things to revise..."
-              className="w-full rounded-lg border border-card-border bg-card px-3 py-2 text-sm outline-none focus:border-accent"
+              className="w-full rounded-xl border border-card-border bg-card px-3 py-2 text-sm outline-none focus:border-accent"
             />
           </div>
 
           {dirty && (
             <button
               onClick={() => save()} disabled={saving}
-              className="gradient-brand rounded-lg px-4 py-1.5 text-sm font-medium text-white shadow-md shadow-fuchsia-500/25 hover:opacity-90 disabled:opacity-50"
+              className="gradient-brand rounded-full px-4 py-1.5 text-sm font-medium text-white shadow-md shadow-emerald-500/25 hover:opacity-90 disabled:opacity-50"
             >
               {saving ? "Saving..." : "Save"}
             </button>

@@ -38,24 +38,24 @@ export default async function Dashboard() {
   const totalDone = (progress ?? []).filter((p) => p.status === "done").length;
 
   const stats = [
-    { label: "Topics completed", value: totalDone, icon: CircleCheck, tile: "from-emerald-400 to-teal-600", glow: "shadow-emerald-500/30" },
-    { label: "In progress", value: studying.length, icon: BookOpen, tile: "from-violet-500 to-fuchsia-600", glow: "shadow-fuchsia-500/30" },
-    { label: "Study streak", value: `${streak} ${streak === 1 ? "day" : "days"}`, icon: Flame, tile: "from-orange-400 to-rose-500", glow: "shadow-orange-500/30" },
+    { label: "Topics completed", value: totalDone, icon: CircleCheck, tile: "from-emerald-400 to-teal-500", glow: "shadow-emerald-500/30" },
+    { label: "In progress", value: studying.length, icon: BookOpen, tile: "from-sky-400 to-blue-500", glow: "shadow-sky-500/30" },
+    { label: "Study streak", value: `${streak} ${streak === 1 ? "day" : "days"}`, icon: Flame, tile: "from-amber-400 to-orange-500", glow: "shadow-orange-500/30" },
   ];
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto max-w-6xl">
       <header className="mb-8">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          Welcome back<span className="gradient-text">.</span>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          Welcome back, <span className="gradient-text">keep learning.</span>
         </h1>
-        <p className="mt-1 text-sm text-muted">Your learning at a glance.</p>
+        <p className="mt-2 text-sm text-muted">Your study progress at a glance.</p>
       </header>
 
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {stats.map(({ label, value, icon: Icon, tile, glow }) => (
           <div key={label} className="card card-hover flex items-center gap-4 p-5">
-            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg ${tile} ${glow}`}>
+            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${tile} ${glow}`}>
               <Icon size={22} />
             </div>
             <div>
@@ -73,7 +73,7 @@ export default async function Dashboard() {
             {studying.map((t) => (
               <div key={t.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
                 <span className="flex items-center gap-2.5">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500" />
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500" />
                   {t.title}
                 </span>
                 <span className="shrink-0 text-xs text-muted">{(t.modules as unknown as { title: string }).title}</span>

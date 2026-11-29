@@ -25,7 +25,7 @@ export function NotesSearch({ entries }: { entries: NoteEntry[] }) {
         <Search size={16} className="absolute left-3 top-2.5 text-muted" />
         <input
           value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search notes, topics, tracks..."
-          className="w-full rounded-lg border border-card-border bg-card py-2 pl-9 pr-3 text-sm outline-none focus:border-accent"
+          className="w-full rounded-xl border border-card-border bg-card py-2 pl-9 pr-3 text-sm outline-none focus:border-accent"
         />
       </div>
       {filtered.length === 0 && (

@@ -29,7 +29,7 @@ export default async function NotesPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <header className="mb-8">
-        <h1 className="text-2xl font-semibold tracking-tight">Notes</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Notes</h1>
         <p className="mt-1 text-sm text-muted">Everything you have written, searchable.</p>
       </header>
       <NotesSearch entries={entries} />

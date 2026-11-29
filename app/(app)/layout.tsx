@@ -13,7 +13,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <div className="min-h-screen">
       <Sidebar email={user.email ?? ""} />
       <MobileHeader />
-      <main className="px-4 pb-28 pt-20 sm:px-6 lg:ml-64 lg:px-10 lg:py-10">{children}</main>
+      <main className="px-4 pb-32 pt-20 sm:px-6 lg:px-10 lg:pb-12 lg:pt-28">{children}</main>
       <MobileNav />
     </div>
   );

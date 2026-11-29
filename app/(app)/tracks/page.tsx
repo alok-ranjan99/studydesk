@@ -15,9 +15,9 @@ export default async function TracksPage() {
   const progressByTopic = new Map((progress ?? []).map((p) => [p.topic_id, p.status]));
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto max-w-6xl">
       <header className="mb-8">
-        <h1 className="text-2xl font-semibold tracking-tight">Tracks</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Tracks</h1>
         <p className="mt-1 text-sm text-muted">Each roadmap you are working through.</p>
       </header>
       <div className="grid gap-5 sm:grid-cols-2">

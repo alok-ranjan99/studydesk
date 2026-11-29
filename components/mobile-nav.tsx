@@ -5,25 +5,18 @@ import { navLinks } from "@/components/sidebar";
 
 export function MobileNav() {
   const pathname = usePathname();
-
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-card-border bg-card/90 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+    <nav className="card fixed inset-x-4 bottom-4 z-20 grid grid-cols-4 rounded-full p-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
       {navLinks.map(({ href, label, icon: Icon }) => {
-        const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+        const active = pathname.startsWith(href);
         return (
           <Link
             key={href} href={href}
-            className={`flex flex-col items-center gap-1 py-2.5 text-[11px] transition ${
-              active ? "font-medium text-accent" : "text-muted"
+            className={`flex flex-col items-center gap-0.5 rounded-full py-2 text-[11px] transition ${
+              active ? "btn-dark font-medium" : "text-muted"
             }`}
           >
-            <span
-              className={`flex h-8 w-14 items-center justify-center rounded-full transition ${
-                active ? "gradient-brand text-white shadow-md shadow-fuchsia-500/25" : ""
-              }`}
-            >
-              <Icon size={18} />
-            </span>
+            <Icon size={18} />
             {label}
           </Link>
         );

@@ -23,7 +23,7 @@ export default async function HistoryPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <header className="mb-8">
-        <h1 className="text-2xl font-semibold tracking-tight">History</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">History</h1>
         <p className="mt-1 text-sm text-muted">What you touched, day by day.</p>
       </header>
       {byDay.size === 0 && <p className="text-sm text-muted">No activity yet. Start checking off topics in a track.</p>}

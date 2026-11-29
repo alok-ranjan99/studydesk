@@ -9,14 +9,14 @@ export function SignOutButton() {
 
   async function signOut() {
     await supabase.auth.signOut();
-    router.push("/login");
+    router.push("/");
   }
 
   return (
     <button
       onClick={signOut}
       aria-label="Sign out"
-      className="flex h-9 w-9 items-center justify-center rounded-lg border border-card-border text-muted transition hover:border-accent hover:text-foreground"
+      className="flex h-9 w-9 items-center justify-center rounded-full border border-card-border text-muted transition hover:border-accent hover:text-foreground"
     >
       <LogOut size={16} />
     </button>
