@@ -3,6 +3,7 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Circle, LoaderCircle, CircleCheck, ChevronDown, Plus, Trash2, ExternalLink } from "lucide-react";
 import type { Progress, Ref, Status, Topic } from "@/lib/types";
+import { topicRefs } from "@/lib/resources";
 
 export type TopicWithProgress = Topic & { progress: Progress | null };
 
@@ -72,15 +73,35 @@ function TopicRow({ topic, userId }: { topic: TopicWithProgress; userId: string 
     await save({ status: s });
   }
 
-  function addRef() {
-    if (!newLabel.trim() || !newUrl.trim()) return;
-    setRefs([...refs, { label: newLabel.trim(), url: newUrl.trim() }]);
-    setNewLabel("");
-    setNewUrl("");
-    setDirty(true);
+  function normalizeUrl(u: string) {
+    const t = u.trim();
+    return /^https?:\/\//i.test(t) ? t : `https://${t}`;
   }
 
-  const allRefs = [...(topic.refs ?? []), ...refs];
+  async function addRef() {
+    if (!newUrl.trim()) return;
+    const url = normalizeUrl(newUrl);
+    let label = newLabel.trim();
+    if (!label) {
+      try { label = new URL(url).hostname.replace(/^www\./, ""); } catch { return; }
+    }
+    const next = [...refs, { label, url }];
+    setRefs(next);
+    setNewLabel("");
+    setNewUrl("");
+    await save({ refs: next });
+  }
+
+  async function removeRef(index: number) {
+    const next = refs.filter((_, j) => j !== index);
+    setRefs(next);
+    await save({ refs: next });
+  }
+
+  const curated = topicRefs(topic.title, topic.refs);
+  const curatedUrls = new Set(curated.map((r) => r.url));
+  const myRefs = refs.filter((r) => !curatedUrls.has(r.url));
+  const chips = [...curated, ...myRefs];
 
   return (
     <div>
@@ -93,6 +114,16 @@ function TopicRow({ topic, userId }: { topic: TopicWithProgress; userId: string 
           <ChevronDown size={14} className={`shrink-0 text-muted transition ${open ? "rotate-180" : ""}`} />
         </button>
       </div>
+      {!open && chips.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 px-5 pb-3 pl-[3.25rem]">
+          {chips.map((r, i) => (
+            <a key={i} href={r.url} target="_blank" rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs text-accent hover:underline">
+              {r.label} <ExternalLink size={10} />
+            </a>
+          ))}
+        </div>
+      )}
 
       {open && (
         <div className="space-y-4 border-t border-card-border bg-background/50 px-5 py-4">
@@ -118,29 +149,32 @@ function TopicRow({ topic, userId }: { topic: TopicWithProgress; userId: string 
           <div>
             <p className="mb-1 text-xs text-muted">References</p>
             <ul className="space-y-1">
-              {allRefs.map((r, i) => (
-                <li key={i} className="flex items-center gap-2 text-sm">
+              {curated.map((r, i) => (
+                <li key={`c${i}`} className="flex items-center gap-2 text-sm">
                   <a href={r.url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-accent hover:underline">
                     {r.label} <ExternalLink size={12} />
                   </a>
-                  {i >= (topic.refs?.length ?? 0) && (
-                    <button
-                      onClick={() => { setRefs(refs.filter((_, j) => j !== i - (topic.refs?.length ?? 0))); setDirty(true); }}
-                      aria-label="Remove reference" className="text-muted hover:text-foreground"
-                    >
-                      <Trash2 size={12} />
-                    </button>
-                  )}
                 </li>
               ))}
+              {refs.map((r, i) => (
+                <li key={`m${i}`} className="flex items-center gap-2 text-sm">
+                  <a href={r.url} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-accent hover:underline">
+                    {r.label} <ExternalLink size={12} />
+                  </a>
+                  <button onClick={() => removeRef(i)} aria-label="Remove reference" className="text-muted hover:text-foreground">
+                    <Trash2 size={12} />
+                  </button>
+                </li>
+              ))}
+              {curated.length + refs.length === 0 && <li className="text-xs text-muted">No references yet. Add as many as you like below.</li>}
             </ul>
             <div className="mt-2 flex gap-2">
               <input
-                value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder="Label"
+                value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder="Label (optional)"
                 className="w-32 rounded-xl border border-card-border bg-card px-2 py-1 text-xs outline-none focus:border-accent"
               />
               <input
-                value={newUrl} onChange={(e) => setNewUrl(e.target.value)} placeholder="https://..."
+                value={newUrl} onChange={(e) => setNewUrl(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") addRef(); }} placeholder="Paste link, press Enter to add"
                 className="flex-1 rounded-xl border border-card-border bg-card px-2 py-1 text-xs outline-none focus:border-accent"
               />
               <button onClick={addRef} aria-label="Add reference" className="rounded-xl border border-card-border px-2 text-muted hover:text-foreground">

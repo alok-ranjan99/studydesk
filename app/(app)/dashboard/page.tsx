@@ -1,7 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import { TrackCard } from "@/components/track-card";
 import { CircleCheck, Flame, BookOpen } from "lucide-react";
-import type { Track } from "@/lib/types";
+import type { Track, Ref } from "@/lib/types";
+import { topicRefs } from "@/lib/resources";
 
 export default async function Dashboard() {
   const supabase = await createClient();
@@ -9,8 +10,8 @@ export default async function Dashboard() {
 
   const [{ data: tracks }, { data: topics }, { data: progress }] = await Promise.all([
     supabase.from("tracks").select("*").order("sort"),
-    supabase.from("topics").select("id, title, modules!inner(track_id, title)"),
-    supabase.from("topic_progress").select("topic_id, status, updated_at").eq("user_id", user!.id),
+    supabase.from("topics").select("id, title, refs, modules!inner(track_id, title)"),
+    supabase.from("topic_progress").select("topic_id, status, updated_at, refs").eq("user_id", user!.id),
   ]);
 
   const progressByTopic = new Map((progress ?? []).map((p) => [p.topic_id, p]));
@@ -71,12 +72,20 @@ export default async function Dashboard() {
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted">Currently studying</h2>
           <div className="card divide-y divide-card-border">
             {studying.map((t) => (
-              <div key={t.id} className="flex items-center justify-between gap-3 px-5 py-3 text-sm">
-                <span className="flex items-center gap-2.5">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500" />
-                  {t.title}
-                </span>
-                <span className="shrink-0 text-xs text-muted">{(t.modules as unknown as { title: string }).title}</span>
+              <div key={t.id} className="px-5 py-3 text-sm">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2.5">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500" />
+                    {t.title}
+                  </span>
+                  <span className="shrink-0 text-xs text-muted">{(t.modules as unknown as { title: string }).title}</span>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1.5 pl-4">
+                  {[...topicRefs(t.title, t.refs as Ref[]), ...((progressByTopic.get(t.id)?.refs as Ref[] | undefined) ?? [])].map((r, i) => (
+                    <a key={i} href={r.url} target="_blank" rel="noreferrer"
+                      className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs text-accent hover:underline">{r.label}</a>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
